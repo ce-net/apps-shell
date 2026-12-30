@@ -6,7 +6,7 @@ export function mount(root, host) {
   const { h } = host;
   const p = host.props;
   if (!p.frame) { root.replaceChildren(h('p', { class: 'note' }, 'No site of ours shows ' + host.opened.ref + ' yet.')); return () => {}; }
-  const fr = h('iframe', { class: 'portframe', src: p.frame, title: p.site, loading: 'lazy', referrerpolicy: 'no-referrer', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups' });
+  const fr = h('iframe', { class: 'portframe', src: p.frame, title: p.site, loading: 'lazy', referrerpolicy: 'no-referrer', allow: 'microphone; autoplay', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups' });
   root.replaceChildren(
     h('div', { class: 'crumb' }, 'port · ', h('b', {}, p.site)),
     p.step ? h('p', { class: 'sub' }, 'Step ' + p.step) : '',
